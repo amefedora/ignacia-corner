@@ -14,6 +14,13 @@ async function generateProjects(app) {
       tags: page.frontmatter.tags || [],
       link: page.path
     }))
+    .sort((a, b) => {
+      const dateA = new Date(a.date).getTime()
+      const dateB = new Date(b.date).getTime()
+
+      return dateB - dateA
+    })
+
 
   await app.writeTemp(
     'projects.js',
