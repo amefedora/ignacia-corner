@@ -12,7 +12,7 @@ export default defineUserConfig({
   bundler: viteBundler(),
 
   plugins: [
-    projectListPlugin()
+  projectListPlugin()
   ],
 
   theme: defaultTheme({

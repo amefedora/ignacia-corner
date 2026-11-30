@@ -3,7 +3,7 @@ title: Internal Analytics Dashboard
 date: 2026-11-27
 description: Transforming manual reporting into accessible, self-service analytics.
 category: Data Analytics
-status: Under Review
+status: Completed
 tags:
   - Snowflake
   - Airbyte
