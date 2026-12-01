@@ -15,6 +15,8 @@
       :category="article.category"
       :tags="article.tags"
       :link="article.link"
+      :date="article.date"
+      :readingTime="article.readingTime"
     />
 
     <div v-if="articles.length === 0" class="empty-state">

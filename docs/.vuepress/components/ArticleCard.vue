@@ -12,9 +12,28 @@
       </span>
     </div>
 
+    
+
     <h2 class="article-title">
       {{ title }}
     </h2>
+
+    <div class="article-meta" v-if="formattedDate || readingTime">
+      <span v-if="formattedDate">
+        {{ formattedDate }}
+      </span>
+
+      <span
+        v-if="formattedDate && readingTime"
+        aria-hidden="true"
+      >
+        ·
+      </span>
+
+      <span v-if="readingTime">
+        {{ readingTime }} min read
+      </span>
+    </div>
 
     <p class="article-description">
       {{ description }}
@@ -39,20 +58,40 @@
   </article>
 </template>
 
+
 <script setup>
+import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 
-defineProps({
+const props = defineProps({
   title: String,
   description: String,
   category: String,
   link: String,
+  date: String,
+  readingTime: Number,
   tags: {
     type: Array,
     default: () => []
   }
 })
+
+const formattedDate = computed(() => {
+  if (!props.date) return ''
+
+  const date = new Date(props.date)
+
+  if (Number.isNaN(date.getTime())) return ''
+
+  return date.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC'
+  })
+})
 </script>
+
 
 <style scoped>
 .article-card {
@@ -148,5 +187,16 @@ defineProps({
   .article-card:hover {
     transform: none;
   }
+}
+
+.article-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--vp-c-text);
+  opacity: 0.75;
+  margin: 0.5rem 0 1rem;
 }
 </style>

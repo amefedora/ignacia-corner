@@ -14,6 +14,21 @@ const sections = [
   }
 ]
 
+function calculateReadingTime(content = '') {
+  const plainText = content
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/<[^>]*>/g, '')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .trim()
+
+  const wordCount = plainText
+    .split(/\s+/)
+    .filter(Boolean)
+    .length
+
+  return Math.max(1, Math.ceil(wordCount / 200))
+}
+
 async function generateContent(app) {
   for (const section of sections) {
     const content = app.pages
@@ -28,6 +43,7 @@ async function generateContent(app) {
         status: page.frontmatter.status || '',
         date: page.frontmatter.date || '',
         tags: page.frontmatter.tags || [],
+        readingTime: calculateReadingTime(page.content),
         link: page.path
       }))
       .sort((a, b) => {
