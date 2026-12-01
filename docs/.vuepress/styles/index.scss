@@ -60,3 +60,39 @@ h1, h2, h3, h4 {
   font-size: clamp(2.5rem, 6vw, 4.5rem);
   font-weight: 700;
 }
+
+@media (max-width: 600px) {
+  .theme-default-content p {
+    text-align: left;
+  }
+}
+
+/* Article typography */
+.vp-page p {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* Article image gallery */
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem auto;
+  max-width: 800px;
+  align-items: center;
+}
+
+.image-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Mobile image gallery */
+@media (max-width: 600px) {
+  .image-grid {
+    grid-template-columns: 1fr;
+  }
+}
