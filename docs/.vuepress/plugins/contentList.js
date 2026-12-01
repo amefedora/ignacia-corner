@@ -1,0 +1,68 @@
+
+const sections = [
+  {
+    name: 'projects',
+    path: '/what-i-do/projects/'
+  },
+  {
+    name: 'career',
+    path: '/what-i-do/career/'
+  },
+  {
+    name: 'writings',
+    path: '/what-i-love/writings/'
+  }
+]
+
+async function generateContent(app) {
+  for (const section of sections) {
+    const content = app.pages
+      .filter(page =>
+        page.path.startsWith(section.path) &&
+        page.path !== section.path
+      )
+      .map(page => ({
+        title: page.title,
+        description: page.frontmatter.description || '',
+        category: page.frontmatter.category || '',
+        status: page.frontmatter.status || '',
+        date: page.frontmatter.date || '',
+        tags: page.frontmatter.tags || [],
+        link: page.path
+      }))
+      .sort((a, b) => {
+        const dateA = new Date(a.date).getTime() || 0
+        const dateB = new Date(b.date).getTime() || 0
+
+        return dateB - dateA
+      })
+
+    await app.writeTemp(
+      `${section.name}.js`,
+      `export const ${section.name} = ${JSON.stringify(content, null, 2)}`
+    )
+
+    console.log(
+      `[ContentList] ${section.name}: ${content.length} items generated`
+    )
+  }
+}
+
+export const contentListPlugin = () => {
+  let appInstance
+
+  return {
+    name: 'content-list',
+
+    async onPrepared(app) {
+      appInstance = app
+      await generateContent(appInstance)
+    },
+
+    async onPageUpdated() {
+      if (appInstance) {
+        await generateContent(appInstance)
+      }
+    }
+  }
+}

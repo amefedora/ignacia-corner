@@ -2,7 +2,7 @@
 import { defineUserConfig } from 'vuepress'
 import { viteBundler } from '@vuepress/bundler-vite'
 import { defaultTheme } from '@vuepress/theme-default'
-import { projectListPlugin } from './plugins/projectList.js'
+import { contentListPlugin } from './plugins/contentList.js'
 
 export default defineUserConfig({
   lang: 'en-US',
@@ -12,7 +12,7 @@ export default defineUserConfig({
   bundler: viteBundler(),
 
   plugins: [
-  projectListPlugin()
+  contentListPlugin()
   ],
 
   theme: defaultTheme({
