@@ -7,7 +7,40 @@ import { contentListPlugin } from './plugins/contentList.js'
 export default defineUserConfig({
   lang: 'en-US',
   title: "Ignacia's Corner",
-  description: 'A place for everything I build, learn, and love',
+  description: 'A personal journal, a professional portfolio, and a little bit of everything in between.',
+
+
+  head: [
+    [
+      'link',
+      {
+        rel: 'icon',
+        type: 'image/svg+xml',
+        href: '/favicon.svg'
+      }
+    ],
+    [
+      'meta',
+      {
+        name: 'theme-color',
+        content: '#FFF8ED'
+      }
+    ],
+    [
+      'meta',
+      {
+        property: 'og:site_name',
+        content: "Ignacia's Corner"
+      }
+    ],
+    [
+      'meta',
+      {
+        name: 'twitter:card',
+        content: 'summary_large_image'
+      }
+    ]
+  ],
 
   bundler: viteBundler(),
 

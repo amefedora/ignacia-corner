@@ -1,3 +1,8 @@
+---
+title: Beyond the Credits
+description: "Beyond the Credits: a personal collection of films I've watched, loved, and reflected on."
+---
+
 # Beyond the Credits
 
 *Some stories stay with us long after the credits roll.*
