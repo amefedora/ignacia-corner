@@ -11,6 +11,10 @@ const sections = [
   {
     name: 'writings',
     path: '/what-i-love/writings/'
+  },
+  {
+    name: 'bookshelf',
+    path: '/what-i-love/bookshelf/'
   }
 ]
 
@@ -44,6 +48,9 @@ async function generateContent(app) {
         date: page.frontmatter.date || '',
         tags: page.frontmatter.tags || [],
         readingTime: calculateReadingTime(page.content),
+        author: page.frontmatter.author || '',
+        cover: page.frontmatter.cover || '',
+        genre: page.frontmatter.genre || '',
         link: page.path
       }))
       .sort((a, b) => {
