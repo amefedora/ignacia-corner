@@ -15,6 +15,10 @@ const sections = [
   {
     name: 'bookshelf',
     path: '/what-i-love/bookshelf/'
+  },
+  {
+    name: 'studies',
+    path: '/what-i-do/studies/'
   }
 ]
 
