@@ -37,6 +37,7 @@ export default defineUserConfig({
       { text: 'Writings', link: '/what-i-love/writings/' },
       { text: 'Music', link: '/what-i-love/music/' },
       { text: 'Bookshelf', link: '/what-i-love/bookshelf/' },
+      { text: 'Movies', link: '/what-i-love/movies/' },
       { text: 'Everything Else', link: '/what-i-love/everything-else/' },
     ],
       },
