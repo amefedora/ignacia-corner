@@ -17,6 +17,9 @@
   --journal-card-text: var(--journal-ink);
   --journal-card-border: var(--journal-ink);
   --journal-card-tape: var(--journal-yellow); 
+
+  --journal-photo-paper: #FFFFFF;
+  --journal-scrapbook-yellow: #F3D58B;
 }
 
 /* 2. VuePress theme colors */
@@ -43,6 +46,9 @@ html[data-theme='dark'] {
   --journal-card-text: #f5ede3;
   --journal-card-border: #9387a5;
   --journal-card-tape: #b49a62;
+
+  --journal-photo-paper: #353243;
+  --journal-scrapbook-yellow: #594D32;
 }
 
 /* 3. Body typography */
