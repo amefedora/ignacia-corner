@@ -1,0 +1,1 @@
+var e=[{title:`Little Things Worth Remembering`,description:`A small collection of moments and thoughts worth keeping.`,category:`Personal Reflections`,status:``,date:`2026-12-01T00:00:00.000Z`,tags:[`Life`,`Reflection`],readingTime:1,author:``,cover:``,genre:``,link:`/what-i-love/writings/test-writing.html`}];export{e as t};
