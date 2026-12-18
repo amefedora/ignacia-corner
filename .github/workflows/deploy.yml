@@ -1,5 +1,5 @@
 
-name: Build Ignacia's Corner
+name: Build and Publish Ignacia's Corner
 
 on:
   push:
@@ -8,11 +8,16 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: website-deployment
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
 
     steps:
       - name: Checkout repository
@@ -29,3 +34,14 @@ jobs:
 
       - name: Build VuePress website
         run: npm run docs:build
+
+      - name: Verify build output
+        run: test -s docs/.vuepress/dist/index.html
+
+      - name: Publish to deployment branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: deploy
+          publish_dir: ./docs/.vuepress/dist
+          enable_jekyll: false
